@@ -101,6 +101,8 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 
 `src/index.ts`は何も登録しないので、サブクラスが`thumb-snap`という名前を使えます。空のslotは場所を取らず、そこに入れたものはツールのほかの部分と同じ間隔で並びます。
 
+上の部品の中では`renderActions()`が**貼り付け**・**サムネイルを取得**ボタンを描くので、サブクラスはその横に自分のボタンを置けます：`` html`${myButton}${super.renderActions()}` ``。入りきればボタンは横に並び、入らなければ上下に並びます。
+
 `parseTarget`・`extractTargets`・`imageUrl`・`loadImage`・`fetchOEmbed`・`transformImage`・`findContentRect`・`extractPalette`・`createZip`などの構成部品もエクスポートしているので、UIを使わずに利用することもできます。
 
 ## 構成

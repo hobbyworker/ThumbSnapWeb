@@ -138,6 +138,10 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` hiçbir şeyi kaydetmez; bu sayede alt sınıf `thumb-snap` adını alabilir. Boş bir slot yer
 kaplamaz; içine konan her şey de aracın geri kalanıyla aynı boşluklarla yerleşir.
 
+Üst parçanın içinde `renderActions()`, **Yapıştır** ve **Küçük resimleri getir** düğmelerini çizer;
+böylece bir alt sınıf yanlarına kendi düğmesini koyabilir:
+`` html`${myButton}${super.renderActions()}` ``. Düğmeler sığarsa yan yana, sığmazsa alt alta durur.
+
 Yapı taşları da (`parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`,
 `findContentRect`, `extractPalette`, `createZip` ve diğerleri) dışa aktarılır; arayüz olmadan da
 kullanılabilirler.

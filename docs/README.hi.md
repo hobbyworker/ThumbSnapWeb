@@ -101,6 +101,8 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 
 `src/index.ts` कुछ भी रजिस्टर नहीं करता, इसलिए सबक्लास `thumb-snap` नाम ले सकती है। खाली स्लॉट कोई जगह नहीं लेता, और उसमें जो भी रखा जाए, उसे टूल के बाकी हिस्सों जैसी स्पेसिंग मिलती है।
 
+ऊपर वाले हिस्से में `renderActions()` **पेस्ट करें** और **थंबनेल पाएँ** बटन बनाता है, इसलिए सबक्लास उनके पास अपना बटन रख सकता है: `` html`${myButton}${super.renderActions()}` ``। जगह हो तो बटन एक कतार में रहते हैं, नहीं तो एक के नीचे एक।
+
 इंटरफ़ेस के बिना इस्तेमाल के लिए इसके हिस्से — `parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`, `findContentRect`, `extractPalette`, `createZip` वगैरह — भी एक्सपोर्ट किए गए हैं।
 
 ## ढाँचा

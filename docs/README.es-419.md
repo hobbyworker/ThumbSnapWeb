@@ -136,6 +136,11 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` no registra nada, así que la subclase puede usar el nombre `thumb-snap`. Un slot vacío no ocupa espacio
 y lo que pongas dentro queda espaciado como el resto de la herramienta.
 
+Dentro de la parte superior, `renderActions()` dibuja los botones **Pegar** y **Obtener
+miniaturas**, así que una subclase puede poner uno propio a su lado:
+`` html`${myButton}${super.renderActions()}` ``. Quedan uno junto a otro si caben y uno encima de
+otro si no.
+
 Las piezas básicas —`parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`,
 `findContentRect`, `extractPalette`, `createZip` y más— también se exportan, para usarlas sin la interfaz.
 

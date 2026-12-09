@@ -134,6 +134,11 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` registrerar ingenting, så underklassen kan ta namnet `thumb-snap`. En tom slot tar ingen plats,
 och det som läggs i den får samma avstånd som resten av verktyget.
 
+I den övre delen ritar `renderActions()` knapparna **Klistra in** och **Hämta miniatyrbilder**, så
+att en underklass kan lägga en egen knapp bredvid dem:
+`` html`${myButton}${super.renderActions()}` ``. De står bredvid varandra när de får plats och
+annars under varandra.
+
 Byggstenarna – `parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`,
 `findContentRect`, `extractPalette`, `createZip` med flera – exporteras också och kan användas utan
 gränssnittet.

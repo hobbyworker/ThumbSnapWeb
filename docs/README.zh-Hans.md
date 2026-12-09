@@ -101,6 +101,8 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 
 `src/index.ts` 不注册任何元素，因此子类可以使用 `thumb-snap` 这个名称。空的 slot 不占空间，放入其中的内容与工具其他部分的间距相同。
 
+顶部部件中的 `renderActions()` 绘制 **粘贴** 和 **获取缩略图** 按钮，子类可以在旁边放上自己的按钮：`` html`${myButton}${super.renderActions()}` ``。放得下时按钮并排，放不下时上下排列。
+
 `parseTarget`、`extractTargets`、`imageUrl`、`loadImage`、`fetchOEmbed`、`transformImage`、`findContentRect`、`extractPalette`、`createZip` 等底层函数也一并导出，可以脱离界面单独使用。
 
 ## 结构

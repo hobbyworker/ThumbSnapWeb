@@ -98,7 +98,8 @@ function canShareFiles(): boolean {
  * `<thumb-snap>`: paste YouTube links, get every thumbnail and frame YouTube serves for them.
  *
  * Attributes: `locale`, `value`, `no-url-sync`, `no-history`, `max-videos`. Light or dark follows its CSS `color-scheme`.
- * Event: `thumbsnap` (see ThumbSnapEventDetail). Parts: renderTop() and renderBottom(), for subclasses.
+ * Event: `thumbsnap` (see ThumbSnapEventDetail). Parts: renderTop() and renderBottom(), and renderActions() inside the top
+ * one, for subclasses.
  */
 export class ThumbSnapElement extends LitElement {
   /** Typed as a group so subclasses can extend it: `static styles = [ThumbSnapElement.styles, css`…`]`. */
@@ -208,7 +209,7 @@ export class ThumbSnapElement extends LitElement {
       if (area) this.#autosize(area);
     }
     if (changed.has('_viewer') && this._viewer) {
-      const dialog = this.renderRoot.querySelector('dialog');
+      const dialog = this.renderRoot.querySelector<HTMLDialogElement>('dialog.viewer');
       if (dialog && !dialog.open) dialog.showModal();
     }
   }
@@ -229,6 +230,16 @@ export class ThumbSnapElement extends LitElement {
     return html`<div class="part" lang=${intlTag(this.#page.locale)} dir=${localeDir(this.#page.locale)}>
       ${this.#renderForm(t)} ${this._notice ? html`<p class="msg warn" role="alert">${this._notice}</p>` : nothing}
     </div>`;
+  }
+
+  /**
+   * The buttons beside the hint, Paste and Get thumbnails, so a subclass can put a button of its own next to them, e.g.
+   * html`${myButton}${super.renderActions()}`. They stand side by side when they fit, else one above the other.
+   */
+  protected renderActions(): TemplateResult {
+    const t = this.messages;
+    return html`<button type="button" class="btn" @click=${this.#onPasteButton}>${icons.paste}<span>${t.paste}</span></button>
+      <button type="submit" class="btn primary">${icons.search}<span>${t.submit}</span></button>`;
   }
 
   /** Recent videos and the results, with the toast and the image viewer. */
@@ -305,10 +316,7 @@ export class ThumbSnapElement extends LitElement {
       </div>
       <div class="search-row">
         <p class="hint" id="ts-hint">${t.inputHint}</p>
-        <div class="search-actions">
-          <button type="button" class="btn" @click=${this.#onPasteButton}>${icons.paste}<span>${t.paste}</span></button>
-          <button type="submit" class="btn primary">${icons.search}<span>${t.submit}</span></button>
-        </div>
+        <div class="search-actions">${this.renderActions()}</div>
       </div>
       <div class="options">
         <label class="opt opt-menu">
@@ -362,7 +370,7 @@ export class ThumbSnapElement extends LitElement {
   #renderViewer(t: Messages): TemplateResult {
     const viewer = this._viewer;
     const state = viewer?.entry.slot(viewer.variant.key);
-    const close = () => this.renderRoot.querySelector('dialog')?.close();
+    const close = () => this.renderRoot.querySelector<HTMLDialogElement>('dialog.viewer')?.close();
     return html`<dialog
       class="viewer"
       aria-label=${viewer ? variantLabel(viewer.variant, t) : t.openImage}

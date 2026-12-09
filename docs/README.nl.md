@@ -138,6 +138,11 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` registreert niets, dus de subklasse kan de naam `thumb-snap` gebruiken. Een lege slot neemt geen
 ruimte in, en wat erin komt, krijgt dezelfde tussenruimte als de rest van de tool.
 
+Binnen het bovenste deel tekent `renderActions()` de knoppen **Plak** en **Haal thumbnails op**,
+zodat een subklasse er een eigen knop naast kan zetten:
+`` html`${myButton}${super.renderActions()}` ``. Ze staan naast elkaar als ze passen, anders onder
+elkaar.
+
 Ook de bouwstenen – `parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`,
 `findContentRect`, `extractPalette`, `createZip` en meer – worden geëxporteerd, zodat je ze zonder de interface
 kunt gebruiken.

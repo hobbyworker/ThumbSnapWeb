@@ -131,6 +131,10 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` không đăng ký gì, nên lớp con có thể dùng tên `thumb-snap`. Slot trống không chiếm chỗ, và thứ
 đặt vào đó được giãn cách giống phần còn lại của công cụ.
 
+Bên trong phần trên, `renderActions()` vẽ hai nút **Dán** và **Lấy hình thu nhỏ**, nên lớp con có
+thể đặt một nút của riêng mình bên cạnh: `` html`${myButton}${super.renderActions()}` ``. Các nút
+nằm cạnh nhau khi vừa chỗ, nếu không thì xếp chồng lên nhau.
+
 Các thành phần cơ bản — `parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`,
 `findContentRect`, `extractPalette`, `createZip` và nhiều hàm khác — cũng được export để dùng mà không cần giao diện.
 

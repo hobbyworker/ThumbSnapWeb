@@ -135,6 +135,10 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` tidak mendaftarkan apa pun, jadi subkelas bisa memakai nama `thumb-snap`. Slot yang kosong
 tidak memakan tempat, dan apa pun yang dimasukkan ke dalamnya diberi jarak yang sama dengan bagian lain.
 
+Di dalam bagian atas, `renderActions()` menggambar tombol **Tempel** dan **Ambil thumbnail**, sehingga
+subkelas bisa menaruh tombolnya sendiri di sebelahnya: `` html`${myButton}${super.renderActions()}` ``.
+Tombol-tombol itu berjajar bila muat, dan bertumpuk bila tidak.
+
 Blok penyusunnya — `parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`,
 `findContentRect`, `extractPalette`, `createZip`, dan lainnya — juga diekspor agar bisa dipakai tanpa antarmuka.
 

@@ -141,6 +141,11 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` registriert nichts, daher kann die Unterklasse den Namen `thumb-snap` übernehmen. Ein leerer
 Slot nimmt keinen Platz ein, und was darin steht, bekommt dieselben Abstände wie der Rest des Tools.
 
+Im oberen Teil zeichnet `renderActions()` die Schaltflächen **Einfügen** und **Thumbnails abrufen**,
+sodass eine Unterklasse eine eigene daneben setzen kann:
+`` html`${myButton}${super.renderActions()}` ``. Passen sie nebeneinander, stehen sie nebeneinander,
+sonst untereinander.
+
 Auch die Bausteine – `parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`,
 `findContentRect`, `extractPalette`, `createZip` und weitere – werden exportiert und lassen sich ohne die
 Oberfläche nutzen.

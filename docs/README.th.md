@@ -101,6 +101,8 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 
 `src/index.ts` ไม่ได้ลงทะเบียนอะไร คลาสย่อยจึงใช้ชื่อ `thumb-snap` ได้ สล็อตที่ว่างไม่กินพื้นที่ และสิ่งที่ใส่ลงไปจะมีระยะห่างเหมือนส่วนอื่นของเครื่องมือ
 
+ในส่วนบน `renderActions()` วาดปุ่ม **วาง** และ **ดึงภาพขนาดย่อ** คลาสย่อยจึงวางปุ่มของตัวเองไว้ข้าง ๆ ได้: `` html`${myButton}${super.renderActions()}` `` ปุ่มจะเรียงในแถวเดียวกันเมื่อพอที่ ถ้าไม่พอจะเรียงซ้อนลงมา
+
 ส่วนประกอบพื้นฐาน เช่น `parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`, `transformImage`, `findContentRect`, `extractPalette`, `createZip` และอื่น ๆ ก็ส่งออกไว้ด้วย เพื่อใช้โดยไม่ต้องมีอินเทอร์เฟซ
 
 ## โครงสร้าง

@@ -136,6 +136,10 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` registers nothing, so the subclass can take the `thumb-snap` name. An empty slot takes no room,
 and whatever goes in it is spaced like the rest of the tool.
 
+Inside the top part, `renderActions()` draws the **Paste** and **Get thumbnails** buttons, so a
+subclass can put a button of its own beside them: `` html`${myButton}${super.renderActions()}` ``. They
+stand side by side when they fit and one above the other when they don't.
+
 The building blocks — `parseTarget`, `extractTargets`, `imageUrl`, `loadImage`, `fetchOEmbed`,
 `transformImage`, `findContentRect`, `extractPalette`, `createZip` and more — are exported too, for use
 without the interface.

@@ -124,6 +124,9 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 `src/index.ts` 는 아무것도 등록하지 않으므로 하위 클래스가 `thumb-snap` 이름을 쓸 수 있습니다. 빈 slot 은 자리를 차지하지 않고, 그 안에 넣은 것은 도구의 다른 부분과
 같은 간격으로 놓입니다.
 
+위쪽 부품 안에서는 `renderActions()` 가 **붙여넣기** · **썸네일 가져오기** 버튼을 그리므로, 하위 클래스가 그 옆에 자기 버튼을 둘 수 있습니다:
+`` html`${myButton}${super.renderActions()}` ``. 버튼은 들어가면 나란히, 들어가지 않으면 위아래로 놓입니다.
+
 `parseTarget` · `extractTargets` · `imageUrl` · `loadImage` · `fetchOEmbed` · `transformImage` · `findContentRect` ·
 `extractPalette` · `createZip` 같은 부품도 화면 없이 쓸 수 있게 내보냅니다.
 

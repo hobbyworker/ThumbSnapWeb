@@ -101,6 +101,8 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 
 لا يسجّل `src/index.ts` شيئًا، لذا يمكن للفئة الفرعية أن تأخذ الاسم `thumb-snap`. الفتحة (slot) الفارغة لا تشغل مساحة، وما يوضع فيها يأخذ تباعد بقية الأداة نفسه.
 
+داخل الجزء العلوي يرسم `renderActions()` زرّي **لصق** و**جلب الصور المصغرة**، فيمكن للصنف الفرعي أن يضع زرًّا خاصًّا به بجانبهما: `` html`${myButton}${super.renderActions()}` ``. تصطفّ الأزرار جنبًا إلى جنب إن اتسعت لها المساحة، وإلا فواحد فوق الآخر.
+
 اللبنات الأساسية، مثل `parseTarget` و`extractTargets` و`imageUrl` و`loadImage` و`fetchOEmbed` و`transformImage` و`findContentRect` و`extractPalette` و`createZip` وغيرها، مُصدَّرة أيضًا لاستخدامها من دون الواجهة.
 
 ## البنية
