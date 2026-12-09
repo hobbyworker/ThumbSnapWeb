@@ -10,7 +10,7 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>العربية</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>العربية</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 مكوّن ويب يستقبل روابط YouTube ويعثر على كل الصور التي يوفرها YouTube لكل فيديو، من الصورة المصغرة بكل أحجامها، إلى الإطارات بنسبة الفيديو نفسه، والإطارات التي يختارها YouTube بنفسه، لتنزيلها أو نسخها أو تحويلها أو حفظها في ملف ZIP. يعمل بالكامل داخل المتصفح: بلا خادم وبلا مفتاح API.
 
@@ -25,13 +25,13 @@
 
 لا يذكر YouTube أيّ هذه الملفات موجود، لذا يطلب ThumbSnap كل ملف ويقرأ الرد: الملف غير الموجود يعود بخطأ 404 مع صورة رمادية بديلة بحجم ⁦120×90⁩. ويقارن الصورة المصغرة بالإطارات التلقائية بايتًا بايتًا ليميّز الصورة المصغرة المرفوعة من المُنشأة تلقائيًا، ويأخذ العنوان والقناة وما إذا كان الفيديو عموديًا من نقطة oEmbed في YouTube. ما كشفه استكشاف YouTube مدوَّن في [docs/youtube-thumbnails.md](youtube-thumbnails.md).
 
-تتوفر الأداة بـ 18 لغة: الإنجليزية والكورية واليابانية والصينية (المبسطة والتقليدية) والألمانية والإسبانية (إسبانيا وأمريكا اللاتينية) والفرنسية والإيطالية والبرتغالية (البرتغال والبرازيل) والبولندية والروسية والتايلاندية والعربية والإندونيسية والفيتنامية، وتتبع لغة الصفحة التي توضع فيها. وفي أي لغة أخرى تظهر بالإنجليزية. ويتبع الوضع الفاتح أو الداكن إعداد الجهاز، أو وضع الصفحة نفسها حين تمرره إليها.
+تتوفر الأداة بـ 22 لغة: الإنجليزية والكورية واليابانية والصينية (المبسطة والتقليدية) والألمانية والإسبانية (إسبانيا وأمريكا اللاتينية) والفرنسية والإيطالية والبرتغالية (البرتغال والبرازيل) والهولندية والسويدية والبولندية والروسية والتركية والعربية والهندية والتايلاندية والإندونيسية والفيتنامية، وتتبع لغة الصفحة التي توضع فيها. وفي أي لغة أخرى تظهر بالإنجليزية. ويتبع الوضع الفاتح أو الداكن إعداد الجهاز، أو وضع الصفحة نفسها حين تمرره إليها.
 
 شيفرة المصدر في هذا المستودع مرخّصة بموجب رخصة MIT. اسم ThumbSnap وأيقونته ليسا جزءًا من هذه الشيفرة. الأيقونة في الأعلى معروضة للاستدلال فقط: لا تشملها رخصة MIT، ولا تتضمنها النسخ المبنية من هذا المستودع. لا علاقة لـ ThumbSnap بـ YouTube أو Google، والصور المصغرة ملك لأصحابها.
 
 ## جرّبها
 
-يعمل ThumbSnap على [hobbyworker.me](https://hobbyworker.me/ar/services/thumbsnap/) بجميع اللغات الـ 18.
+يعمل ThumbSnap على [hobbyworker.me](https://hobbyworker.me/ar/services/thumbsnap/) بجميع اللغات الـ 22.
 
 ## المتطلبات
 
@@ -75,7 +75,7 @@ npm run build   # dist/thumbsnap.js وخريطة المصدر وTHIRD_PARTY_LICE
 
 | السمة | القيمة الافتراضية | |
 |---|---|---|
-| `locale` | أقرب سمة `lang` | `en` `ko` `ja` `zh-hans` `zh-hant` `id` `es` (إسبانيا) `es-419` (أمريكا اللاتينية) `fr` `pt` (البرتغال) `pt-br` (البرازيل) `vi` `de` `it` `pl` `ru` `th` `ar`؛ وتُطابَق الوسوم مثل `zh-TW` أو `pt-BR` مع اللغة المناسبة |
+| `locale` | أقرب سمة `lang` | `en` `ko` `ja` `zh-hans` `zh-hant` `id` `es` (إسبانيا) `es-419` (أمريكا اللاتينية) `fr` `pt` (البرتغال) `pt-br` (البرازيل) `vi` `de` `it` `pl` `ru` `th` `ar` `nl` `sv` `tr` `hi`؛ وتُطابَق الوسوم مثل `zh-TW` أو `pt-BR` مع اللغة المناسبة |
 | `value` | | روابط أو معرّفات تُحمَّل عند البدء |
 | `no-url-sync` | معطّل | لا يغيّر `?v=` و`?list=` في شريط العنوان |
 | `no-history` | معطّل | لا يحتفظ بالفيديوهات الأخيرة في `localStorage` |
@@ -108,7 +108,7 @@ defineThumbSnap('thumb-snap', MyThumbSnap);
 ```
 src/
 ├── core/       الروابط، وملفات CDN، والتحميل والفحص، وoEmbed، والقص، والتحويل والألوان، وZIP، وأسماء الملفات (بلا واجهة)
-├── i18n/       en (الأصل), ko, ja, zh-hans, zh-hant, id, es, es-419, fr, pt, pt-br, vi, de, it, pl, ru, th, ar
+├── i18n/       en (الأصل), ko, ja, zh-hans, zh-hant, id, es, es-419, fr, pt, pt-br, vi, de, it, pl, ru, th, ar, nl, sv, tr, hi
 ├── ui/         العنصر <thumb-snap> (Lit): لغة الصفحة، وحالة الفيديو الواحد، والقوالب، والأنماط
 ├── index.ts    الواجهة البرمجية العامة؛ لا تسجّل شيئًا
 └── auto.ts     نقطة دخول الحزمة؛ تسجّل <thumb-snap>

@@ -172,8 +172,10 @@ export const styles = css`
     font-size: 0.85em;
   }
 
+  /* Two buttons whose labels don't fit side by side on a narrow screen go one above the other. */
   .search-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     margin-inline-start: auto;
   }
@@ -328,7 +330,7 @@ export const styles = css`
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    max-width: 14rem;
+    max-width: min(14rem, 100cqi);
     padding-block: 0.2rem;
     padding-inline: 0.25rem 0.75rem;
     border: 1px solid var(--ts-border);
@@ -517,6 +519,13 @@ export const styles = css`
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
+  }
+
+  /* In these wrapping rows a button goes to its own line first; only if it is still too wide does its label wrap. */
+  .batch .btn,
+  .v-actions .btn {
+    white-space: normal;
+    text-align: center;
   }
 
   .spacer {
@@ -862,6 +871,24 @@ export const styles = css`
 
     .search-actions .btn {
       flex: 1;
+    }
+  }
+
+  /* The narrowest screens (folded phones): the two buttons always one above the other and a label still too long
+     wraps; a menu goes under its name and shrinks if it is still wider than the line. Wider screens are untouched. */
+  @container (max-width: 17rem) {
+    .search-actions .btn {
+      flex-basis: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .opt-menu {
+      flex-wrap: wrap;
+    }
+
+    select {
+      max-width: 100%;
     }
   }
 

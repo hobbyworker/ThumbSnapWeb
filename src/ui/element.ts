@@ -311,7 +311,7 @@ export class ThumbSnapElement extends LitElement {
         </div>
       </div>
       <div class="options">
-        <label class="opt">
+        <label class="opt opt-menu">
           <span>${t.optFormat}</span>
           <select @change=${(e: Event) => setOption({ format: (e.target as HTMLSelectElement).value as OutputFormat })}>
             <option value="original" ?selected=${o.format === 'original'}>${t.formatOriginal}</option>
@@ -330,7 +330,7 @@ export class ThumbSnapElement extends LitElement {
           <span>${t.optCrop}</span>
           <span class="sr-only" id="ts-crop-hint">${t.optCropHint}</span>
         </label>
-        <label class="opt">
+        <label class="opt opt-menu">
           <span>${t.optFilename}</span>
           <select @change=${(e: Event) => setOption({ filename: (e.target as HTMLSelectElement).value as FilenameStyle })}>
             <option value="id" ?selected=${o.filename === 'id'}>${t.filenameId}</option>

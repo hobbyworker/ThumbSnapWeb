@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LOCALES, format, formatBytes, getMessages, intlTag, localeDir, resolveLocale } from '../src/i18n';
 
@@ -18,7 +19,7 @@ describe('catalogs', () => {
 
   it('matches the languages of hobbyworker.me', () => {
     expect([...LOCALES].sort()).toEqual(
-      ['ar', 'de', 'en', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt', 'pt-br', 'ru', 'th', 'vi', 'zh-hans', 'zh-hant'],
+      ['ar', 'de', 'en', 'es', 'es-419', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'pt-br', 'ru', 'sv', 'th', 'tr', 'vi', 'zh-hans', 'zh-hant'],
     );
   });
 
@@ -71,6 +72,16 @@ describe('resolveLocale', () => {
     ['ar_AE', 'ar'],
     ['ru-RU', 'ru'],
     ['th-TH', 'th'],
+    ['nl', 'nl'],
+    ['nl-NL', 'nl'],
+    ['nl-BE', 'nl'],
+    ['sv', 'sv'],
+    ['sv-SE', 'sv'],
+    ['sv-FI', 'sv'],
+    ['tr', 'tr'],
+    ['tr-TR', 'tr'],
+    ['hi', 'hi'],
+    ['hi-IN', 'hi'],
   ])('%s → %s', (tag, locale) => {
     expect(resolveLocale(tag)).toBe(locale);
   });
@@ -105,6 +116,20 @@ describe('formatBytes', () => {
   it('writes 0–9 in every locale, Arabic included', () => {
     for (const locale of LOCALES) expect(formatBytes(1_400_000, locale), locale).toMatch(/^1[.,]4\D/);
     expect(formatBytes(65_000, 'ar')).not.toMatch(/[\u0660-\u0669\u06f0-\u06f9]/);
+  });
+});
+
+describe('case mapping', () => {
+  // Under tr (and az), toLocaleUpperCase turns i into İ and toLocaleLowerCase turns I into ı, and CSS text-transform
+  // follows the lang attribute the tool sets. Video IDs, links and file names are case-sensitive, so case changes
+  // must never depend on the language: toUpperCase() and toLowerCase() don't.
+  it('never follows the language', () => {
+    const dir = new URL('../src/', import.meta.url);
+    const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts'));
+    expect(files.length).toBeGreaterThan(10);
+    for (const file of files) {
+      expect(readFileSync(new URL(file, dir), 'utf8'), file).not.toMatch(/toLocale(?:Upper|Lower)Case|localeCompare|text-transform/);
+    }
   });
 });
 

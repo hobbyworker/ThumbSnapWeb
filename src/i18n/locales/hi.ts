@@ -1,0 +1,91 @@
+import type { Messages } from '../types';
+
+const hi: Messages = {
+  inputLabel: 'YouTube लिंक या वीडियो आईडी',
+  inputPlaceholder: 'YouTube लिंक पेस्ट करें: वीडियो, Shorts, लाइव स्ट्रीम या प्लेलिस्ट',
+  inputHint: 'एक साथ कई लिंक जोड़ सकते हैं, हर लाइन में एक।',
+  paste: 'पेस्ट करें',
+  submit: 'थंबनेल पाएँ',
+  clearInput: 'इनपुट मिटाएँ',
+  recent: 'हाल के वीडियो',
+  clearRecent: 'इतिहास मिटाएँ',
+  noTargets: 'कोई YouTube लिंक या वीडियो आईडी नहीं मिला। लिंक जाँचकर फिर से कोशिश करें।',
+  tooMany: 'सिर्फ़ पहले {max} वीडियो दिखाए जा रहे हैं।',
+  pasteBlocked: 'ब्राउज़र ने क्लिपबोर्ड का ऐक्सेस रोक दिया। इसकी जगह Ctrl+V या ⌘V से पेस्ट करें।',
+
+  optFormat: 'फ़ॉर्मैट',
+  formatOriginal: 'मूल (JPG)',
+  optCrop: 'काली पट्टियाँ हटाएँ',
+  optCropHint: 'डाउनलोड या कॉपी करते समय 4:3 इमेज के ऊपर और नीचे की काली पट्टियाँ काट देता है।',
+  optFilename: 'फ़ाइल का नाम',
+  filenameId: 'वीडियो आईडी',
+  filenameTitle: 'टाइटल + वीडियो आईडी',
+  formatFallback: 'यह ब्राउज़र {format} फ़ाइलें नहीं बना सकता, इसलिए PNG का इस्तेमाल किया गया।',
+
+  loading: 'लोड हो रहा है…',
+  unavailable: 'उपलब्ध नहीं',
+  metaUnavailable: 'वीडियो की जानकारी नहीं मिल सकी (निजी, हटाया गया या प्रतिबंधित), लेकिन थंबनेल अब भी मौजूद हो सकते हैं।',
+  notFound: 'कोई थंबनेल नहीं मिला। हो सकता है वीडियो निजी हो या हटा दिया गया हो, या आईडी गलत हो।',
+  networkError: 'नेटवर्क में गड़बड़ी है। अपना कनेक्शन जाँचें और फिर से कोशिश करें।',
+  retry: 'फिर से कोशिश करें',
+  playlistCover: 'प्लेलिस्ट “{title}”: इसके कवर वाला वीडियो दिखाया जा रहा है।',
+  playlistUnavailable: 'यह प्लेलिस्ट पढ़ी नहीं जा सकी। हो सकता है यह निजी हो या “बाद में देखें” जैसी आपकी अपनी सूची हो।',
+
+  sectionThumbnails: 'थंबनेल',
+  sectionThumbnailsHint: 'वीडियो का थंबनेल, उन सभी साइज़ में जो YouTube देता है।',
+  sectionOriginal: 'मूल अनुपात वाले फ़्रेम',
+  sectionOriginalHint:
+    'वे फ़्रेम जो YouTube ने वीडियो के अपने आस्पेक्ट रेशियो में, बिना काली पट्टियों के कैप्चर किए: Shorts के लिए वर्टिकल, 1080p तक।',
+  originalMissing:
+    'इस वीडियो के मूल अनुपात वाले फ़्रेम 1–3 नहीं हैं। YouTube आम तौर पर इन्हें सिर्फ़ Shorts और पुराने वीडियो के लिए रखता है।',
+  sectionFrames: 'अपने-आप बने फ़्रेम',
+  sectionFramesHint: 'वे तीन फ़्रेम जो YouTube वीडियो की शुरुआत, बीच और आख़िर से अपने-आप चुनता है।',
+  sectionWebp: 'WebP संस्करण',
+  sectionWebpHint:
+    'YouTube की हल्की WebP फ़ाइलें। सहेजने के लिए कोई फ़ाइल खोलें, या किसी भी इमेज को बदलने के लिए फ़ॉर्मैट में WebP चुनें।',
+  sectionEmbed: 'एम्बेड कोड',
+  sectionEmbedHint: 'ब्लॉग, README और फ़ोरम के लिए क्लिक करने लायक थंबनेल।',
+
+  colors: 'रंग',
+  copyColor: '{color} कॉपी करें',
+
+  sizeMaxres: 'अधिकतम रिज़ॉल्यूशन',
+  size720: 'HD 720p',
+  sizeSd: 'मानक',
+  sizeHq: 'उच्च',
+  sizeMq: 'मध्यम',
+  sizeDefault: 'छोटा',
+  frameN: 'फ़्रेम {n}',
+  firstFrame: 'पहला फ़्रेम',
+  imageSize: 'साइज़',
+
+  best: 'सबसे अच्छा',
+  downloadBest: 'सबसे अच्छा डाउनलोड करें',
+  downloadZip: 'सब डाउनलोड करें (ZIP)',
+  downloadEverything: 'सभी वीडियो डाउनलोड करें (ZIP)',
+  zipping: 'ZIP तैयार हो रहा है…',
+  download: 'डाउनलोड करें',
+  copyImage: 'इमेज कॉपी करें',
+  copyImageUrl: 'इमेज URL कॉपी करें',
+  copyVideoLink: 'वीडियो लिंक कॉपी करें',
+  openImage: 'इमेज खोलें',
+  openVideo: 'YouTube पर देखें',
+  share: 'शेयर करें',
+  remove: 'हटाएँ',
+  showImages: 'इमेज दिखाएँ',
+  hideImages: 'इमेज छिपाएँ',
+  copied: 'कॉपी हो गया',
+  copyFailed: 'कॉपी नहीं हो सका। हो सकता है आपका ब्राउज़र यहाँ इसकी अनुमति न दे।',
+  downloadFailed: 'डाउनलोड नहीं हो सका। कृपया फिर से कोशिश करें।',
+  close: 'बंद करें',
+  videoCount: 'वीडियो: {n}',
+
+  badgeShorts: 'वर्टिकल (Shorts)',
+  badgeCustom: 'कस्टम थंबनेल',
+  badgeAuto: 'ऑटो फ़्रेम {n} ही थंबनेल है',
+
+  embedUrl: 'इमेज URL',
+  copy: 'कॉपी करें',
+};
+
+export default hi;
