@@ -489,6 +489,9 @@ export class ThumbSnapElement extends LitElement {
     for (const stale of reusable.values()) stale.dispose();
     this._entries = next;
     for (const entry of next) void entry.start();
+    // A video already on screen, looked up again, goes back to the top of Recent and is reported again, like a new one;
+    // backwards, so the first link ends up first.
+    for (const entry of [...next].reverse()) if (this.#reported.has(entry)) this.#report(entry);
     this.#writeUrl();
   }
 
@@ -496,9 +499,14 @@ export class ThumbSnapElement extends LitElement {
     this.requestUpdate();
     if (!this.#reported.has(entry) && entry.id && entry.phase === 'ready' && entry.meta.status !== 'loading') {
       this.#reported.add(entry);
-      this.#remember(entry);
-      this.#emit({ action: 'resolve', videoId: entry.id });
+      this.#report(entry);
     }
+  }
+
+  /** A video's thumbnails are up: it goes to the top of Recent, and `resolve` reports it. */
+  #report(entry: VideoEntry): void {
+    this.#remember(entry);
+    this.#emit({ action: 'resolve', videoId: entry.id });
   }
 
   #remove(entry: VideoEntry): void {
