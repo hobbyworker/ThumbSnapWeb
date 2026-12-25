@@ -1,6 +1,7 @@
 /** Public API. Importing this module has no side effects; call defineThumbSnap() or import ./auto. */
 export { ThumbSnapElement, defineThumbSnap } from './ui/element';
-export type { ThumbSnapAction, ThumbSnapEventDetail, ThumbSnapOptions } from './ui/element';
+export type { ThumbSnapAction, ThumbSnapEventDetail } from './ui/element';
+export type { ThumbSnapOptions } from './core/saved';
 // For subclasses that lay out renderTop() and renderBottom() themselves, so they share this build's copy of Lit.
 export { css, html, nothing, svg } from 'lit';
 export type { CSSResultGroup, TemplateResult } from 'lit';

@@ -15,7 +15,7 @@ export interface TransformResult {
   readonly ext: string;
   readonly cropped: boolean;
   /** Set when the browser could not encode the requested format and PNG was used instead. */
-  readonly fallbackFrom?: OutputFormat;
+  readonly fallbackFrom?: OutputFormat | undefined;
 }
 
 const MIME: Record<EncodedFormat, string> = {
@@ -87,7 +87,7 @@ export function findContentRect(image: ImageData): Rect | null {
   const { width: w, height: h, data } = image;
   const dark = (x: number, y: number) => {
     const i = (y * w + x) * 4;
-    return data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114 <= 32;
+    return data[i]! * 0.299 + data[i + 1]! * 0.587 + data[i + 2]! * 0.114 <= 32;
   };
   const rowIsBar = (y: number) => {
     let n = 0;
@@ -180,11 +180,11 @@ export async function extractPalette(blob: Blob, count = 6): Promise<string[]> {
     // 4 bits per channel buckets, averaged so each color is a real tone from the picture.
     const buckets = new Map<number, { r: number; g: number; b: number; n: number }>();
     for (let i = 0; i < data.length; i += 4) {
-      const key = ((data[i] >> 4) << 8) | ((data[i + 1] >> 4) << 4) | (data[i + 2] >> 4);
+      const key = ((data[i]! >> 4) << 8) | ((data[i + 1]! >> 4) << 4) | (data[i + 2]! >> 4);
       const bucket = buckets.get(key) ?? { r: 0, g: 0, b: 0, n: 0 };
-      bucket.r += data[i];
-      bucket.g += data[i + 1];
-      bucket.b += data[i + 2];
+      bucket.r += data[i]!;
+      bucket.g += data[i + 1]!;
+      bucket.b += data[i + 2]!;
       bucket.n++;
       buckets.set(key, bucket);
     }
@@ -204,7 +204,9 @@ export async function extractPalette(blob: Blob, count = 6): Promise<string[]> {
 /** Byte-for-byte comparison, used to tell which auto frame (if any) became the thumbnail. */
 export async function sameBytes(a: Blob, b: Blob): Promise<boolean> {
   if (a.size !== b.size) return false;
-  const [x, y] = await Promise.all([a.arrayBuffer(), b.arrayBuffer()]).then((bufs) => bufs.map((buf) => new Uint8Array(buf)));
+  const [left, right] = await Promise.all([a.arrayBuffer(), b.arrayBuffer()]);
+  const x = new Uint8Array(left);
+  const y = new Uint8Array(right);
   for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
   return true;
 }

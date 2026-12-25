@@ -36,7 +36,7 @@ export async function measureImage(blob: Blob): Promise<{ width: number; height:
  */
 export async function loadImage(url: string, signal?: AbortSignal): Promise<LoadResult> {
   try {
-    const res = await fetch(url, { mode: 'cors', credentials: 'omit', signal });
+    const res = await fetch(url, { mode: 'cors', credentials: 'omit', signal: signal ?? null });
     if (res.status === 404) return { status: 'missing' };
     if (!res.ok) return { status: 'error', error: new Error(`HTTP ${res.status}`) };
     const blob = await res.blob();

@@ -25,6 +25,8 @@ function thirdPartyLicenses(): Plugin {
 
 export default defineConfig({
   plugins: [thirdPartyLicenses()],
+  // Its own port, and never another one: a page left open in a tab would otherwise load some other project's server.
+  server: { port: 5184, strictPort: true },
   build: {
     target: 'es2022',
     sourcemap: true,

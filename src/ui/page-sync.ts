@@ -2,7 +2,7 @@ import type { ReactiveController, ReactiveControllerHost } from 'lit';
 import { DEFAULT_LOCALE, resolveLocale, type Locale } from '../i18n';
 
 interface Host extends ReactiveControllerHost, HTMLElement {
-  locale?: string;
+  locale: string | undefined;
 }
 
 function browserLocale(): Locale | null {
@@ -21,7 +21,7 @@ export class PageSync implements ReactiveController {
   locale: Locale = DEFAULT_LOCALE;
 
   readonly #host: Host;
-  #observer?: MutationObserver;
+  #observer: MutationObserver | undefined;
   readonly #onChange = () => {
     if (this.refresh()) this.#host.requestUpdate();
   };

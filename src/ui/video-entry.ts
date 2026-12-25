@@ -34,14 +34,15 @@ export type Section = 'original' | 'frames' | 'webp' | 'embed';
 export type EntryPhase = 'resolving' | 'loading' | 'ready' | 'notfound' | 'error' | 'playlist-failed';
 
 const IDLE: SlotState = { status: 'idle' };
+const MAXRES = THUMBNAILS[0]!;
 
 /** State and loading logic for one video (or playlist cover video). Rendering lives in render.ts. */
 export class VideoEntry {
   readonly key: string;
   readonly target: Target;
   /** The video ID, or for a playlist the ID of its cover video once known. */
-  id?: string;
-  playlistTitle?: string;
+  id?: string | undefined;
+  playlistTitle?: string | undefined;
   meta: MetaState = { status: 'loading' };
   source?: ThumbnailSource;
   palette?: string[];
@@ -84,7 +85,7 @@ export class VideoEntry {
 
   /** Thumbnail cards: the five sizes, plus hq720 when it stands in for a missing maxresdefault. */
   get thumbnails(): Variant[] {
-    return this.slot(HQ720.key).status === 'ok' ? [THUMBNAILS[0], HQ720, ...THUMBNAILS.slice(1)] : [...THUMBNAILS];
+    return this.slot(HQ720.key).status === 'ok' ? [MAXRES, HQ720, ...THUMBNAILS.slice(1)] : [...THUMBNAILS];
   }
 
   slot(key: string): SlotState {
@@ -100,8 +101,8 @@ export class VideoEntry {
    * is never labelled best while maxresdefault is still loading).
    */
   best(): { variant: Variant; image: LoadedImage; src: string } | undefined {
-    const maxres = this.slot(THUMBNAILS[0].key).status;
-    for (const variant of [THUMBNAILS[0], HQ720, ...THUMBNAILS.slice(1)]) {
+    const maxres = this.slot(MAXRES.key).status;
+    for (const variant of [MAXRES, HQ720, ...THUMBNAILS.slice(1)]) {
       // hq720 is only requested once maxresdefault turns out to be missing.
       if (variant === HQ720 && maxres !== 'missing') continue;
       const state = this.slot(variant.key);
@@ -224,7 +225,7 @@ export class VideoEntry {
   async #loadThumbnails(): Promise<void> {
     const [maxres] = await Promise.all(THUMBNAILS.map((v) => this.ensure(v)));
     if (this.#abort.signal.aborted) return;
-    if (maxres.status === 'missing') await this.ensure(HQ720);
+    if (maxres?.status === 'missing') await this.ensure(HQ720);
     if (this.open.original) void this.loadSection('original');
     void this.#analyze();
   }
@@ -249,7 +250,7 @@ export class VideoEntry {
       if (state.status !== 'ok') continue;
       compared = true;
       if (await sameBytes(hq.image.blob, state.image.blob)) {
-        this.source = { kind: 'auto', frame: FRAME_NUMBERS[i] };
+        this.source = { kind: 'auto', frame: FRAME_NUMBERS[i]! };
         this.#changed();
         return;
       }

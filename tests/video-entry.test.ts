@@ -6,7 +6,7 @@ let cdn: Record<string, LoadResult | Promise<LoadResult>> = {};
 
 vi.mock('../src/core/fetcher', () => ({
   loadImage: (url: string) => {
-    const key = /\/vi\/[\w-]{11}\/(\w+)\.jpg$/.exec(url)![1];
+    const key = /\/vi\/[\w-]{11}\/(\w+)\.jpg$/.exec(url)![1]!;
     return Promise.resolve(cdn[key] ?? new Promise(() => {}));
   },
   probeImage: () => Promise.resolve(null),

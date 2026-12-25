@@ -3,10 +3,10 @@ import { watchUrl } from './parse';
 
 export interface SnippetInput {
   readonly id: string;
-  readonly title?: string;
+  readonly title?: string | undefined;
   readonly imageUrl: string;
-  readonly width?: number;
-  readonly height?: number;
+  readonly width?: number | undefined;
+  readonly height?: number | undefined;
 }
 
 function escapeHtml(value: string): string {

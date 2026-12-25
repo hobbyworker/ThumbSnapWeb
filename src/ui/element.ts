@@ -3,6 +3,17 @@ import { repeat } from 'lit/directives/repeat.js';
 import { baseName, fileName, type FilenameStyle } from '../core/filename';
 import { canEncode, transformImage, type OutputFormat } from '../core/image';
 import { extractTargets, isVideoId, playlistUrl, targetKey } from '../core/parse';
+import {
+  HISTORY_KEY,
+  HISTORY_LIMIT,
+  OPTIONS_KEY,
+  decodeHistory,
+  decodeOptions,
+  encodeHistory,
+  encodeOptions,
+  type HistoryItem,
+  type ThumbSnapOptions,
+} from '../core/saved';
 import { readJson, removeKey, writeJson } from '../core/storage';
 import { imageUrl, type Variant } from '../core/variants';
 import { createZip, type ZipFile } from '../core/zip';
@@ -13,59 +24,22 @@ import { isolate, renderEntry, sizeLine, variantLabel, type RenderContext } from
 import { styles } from './styles';
 import { VideoEntry } from './video-entry';
 
-export interface ThumbSnapOptions {
-  format: OutputFormat;
-  crop: boolean;
-  filename: FilenameStyle;
-}
-
 export type ThumbSnapAction = 'resolve' | 'download' | 'download-zip' | 'copy-image' | 'copy-text' | 'share' | 'error';
 
 /** Detail of the `thumbsnap` event, fired (bubbling, composed) for analytics or host integrations. */
 export interface ThumbSnapEventDetail {
   readonly action: ThumbSnapAction;
-  readonly videoId?: string;
-  readonly variant?: string;
-  readonly format?: string;
-  readonly count?: number;
+  readonly videoId?: string | undefined;
+  readonly variant?: string | undefined;
+  readonly format?: string | undefined;
+  readonly count?: number | undefined;
 }
-
-interface HistoryItem {
-  readonly id: string;
-  readonly title?: string;
-  readonly at: number;
-}
-
-const OPTIONS_KEY = 'thumbsnap:options';
-const HISTORY_KEY = 'thumbsnap:history';
-const HISTORY_LIMIT = 8;
-const FORMATS: readonly OutputFormat[] = ['original', 'png', 'webp', 'avif'];
 
 function readOptions(): ThumbSnapOptions {
-  const raw = readJson(OPTIONS_KEY) as Partial<ThumbSnapOptions> | undefined;
-  const stored = raw?.format && FORMATS.includes(raw.format) ? raw.format : 'original';
-  return {
-    // A choice saved in another browser may not be encodable here.
-    format: stored === 'original' || stored === 'png' || canEncode(stored) ? stored : 'original',
-    crop: raw?.crop === true,
-    filename: raw?.filename === 'title' ? 'title' : 'id',
-  };
-}
-
-function readHistory(): HistoryItem[] {
-  const raw = readJson(HISTORY_KEY);
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .filter(
-      (item): item is HistoryItem =>
-        typeof item === 'object' &&
-        item !== null &&
-        typeof item.id === 'string' &&
-        isVideoId(item.id) &&
-        typeof item.at === 'number' &&
-        (item.title === undefined || typeof item.title === 'string'),
-    )
-    .slice(0, HISTORY_LIMIT);
+  const saved = decodeOptions(readJson(OPTIONS_KEY));
+  // A format picked in another browser may not be encodable here.
+  const usable = saved.format === 'original' || saved.format === 'png' || canEncode(saved.format);
+  return usable ? saved : { ...saved, format: 'original' };
 }
 
 function legacyCopy(text: string): boolean {
@@ -136,7 +110,7 @@ export class ThumbSnapElement extends LitElement {
   private declare _options: ThumbSnapOptions;
   private declare _history: HistoryItem[];
   private declare _notice: string;
-  private declare _toast: { key: MessageKey; params?: Record<string, string> } | undefined;
+  private declare _toast: { key: MessageKey; params?: Record<string, string> | undefined } | undefined;
   private declare _zipping: ReadonlySet<string>;
   private declare _viewer: { entry: VideoEntry; variant: Variant } | undefined;
 
@@ -187,7 +161,8 @@ export class ThumbSnapElement extends LitElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this._options = readOptions();
-    this._history = this.noHistory ? [] : readHistory();
+    this._history = this.noHistory ? [] : decodeHistory(readJson(HISTORY_KEY));
+    window.addEventListener('storage', this.#onStorage);
     if (!this._entries.length) {
       const initial = this.value?.trim() || (this.noUrlSync ? '' : this.#readUrl());
       if (initial) this.load(initial);
@@ -196,6 +171,7 @@ export class ThumbSnapElement extends LitElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    window.removeEventListener('storage', this.#onStorage);
     clearTimeout(this.#toastTimer);
   }
 
@@ -289,7 +265,7 @@ export class ThumbSnapElement extends LitElement {
     const o = this._options;
     const setOption = (patch: Partial<ThumbSnapOptions>) => {
       this._options = { ...this._options, ...patch };
-      writeJson(OPTIONS_KEY, this._options);
+      writeJson(OPTIONS_KEY, encodeOptions(this._options));
     };
     return html`<form class="panel search" novalidate @submit=${this.#onSubmit}>
       <label class="label" for="ts-input">${t.inputLabel}</label>
@@ -322,10 +298,10 @@ export class ThumbSnapElement extends LitElement {
         <label class="opt opt-menu">
           <span>${t.optFormat}</span>
           <select @change=${(e: Event) => setOption({ format: (e.target as HTMLSelectElement).value as OutputFormat })}>
-            <option value="original" ?selected=${o.format === 'original'}>${t.formatOriginal}</option>
-            <option value="png" ?selected=${o.format === 'png'}>PNG</option>
-            ${canEncode('webp') ? html`<option value="webp" ?selected=${o.format === 'webp'}>WebP</option>` : nothing}
-            ${canEncode('avif') ? html`<option value="avif" ?selected=${o.format === 'avif'}>AVIF</option>` : nothing}
+            <option value="original" .selected=${o.format === 'original'}>${t.formatOriginal}</option>
+            <option value="png" .selected=${o.format === 'png'}>PNG</option>
+            ${canEncode('webp') ? html`<option value="webp" .selected=${o.format === 'webp'}>WebP</option>` : nothing}
+            ${canEncode('avif') ? html`<option value="avif" .selected=${o.format === 'avif'}>AVIF</option>` : nothing}
           </select>
         </label>
         <label class="opt" title=${t.optCropHint}>
@@ -341,8 +317,8 @@ export class ThumbSnapElement extends LitElement {
         <label class="opt opt-menu">
           <span>${t.optFilename}</span>
           <select @change=${(e: Event) => setOption({ filename: (e.target as HTMLSelectElement).value as FilenameStyle })}>
-            <option value="id" ?selected=${o.filename === 'id'}>${t.filenameId}</option>
-            <option value="title" ?selected=${o.filename === 'title'}>${t.filenameTitle}</option>
+            <option value="id" .selected=${o.filename === 'id'}>${t.filenameId}</option>
+            <option value="title" .selected=${o.filename === 'title'}>${t.filenameTitle}</option>
           </select>
         </label>
       </div>
@@ -548,10 +524,19 @@ export class ThumbSnapElement extends LitElement {
 
   #remember(entry: VideoEntry): void {
     if (this.noHistory || !entry.id) return;
-    const item: HistoryItem = { id: entry.id, title: entry.title, at: Date.now() };
+    const item: HistoryItem = { id: entry.id, title: entry.title, at: new Date().toISOString() };
     this._history = [item, ...this._history.filter((h) => h.id !== item.id)].slice(0, HISTORY_LIMIT);
-    writeJson(HISTORY_KEY, this._history);
+    writeJson(HISTORY_KEY, encodeHistory(this._history));
   }
+
+  /**
+   * Another tab of the site saved its options or recent videos (or cleared them): take them as they are now, so this
+   * tab's next save adds to them instead of putting its own old list back. Only read, never saved again from here.
+   */
+  #onStorage = (e: StorageEvent) => {
+    if (e.key === OPTIONS_KEY || e.key === null) this._options = readOptions();
+    if (!this.noHistory && (e.key === HISTORY_KEY || e.key === null)) this._history = decodeHistory(readJson(HISTORY_KEY));
+  };
 
   #clearHistory = () => {
     this._history = [];
@@ -626,7 +611,7 @@ export class ThumbSnapElement extends LitElement {
     try {
       const out = await transformImage(state.image.blob, this._options);
       const file = new File([out.blob], fileName(this.#base(entry), variant.key, out.ext), { type: out.blob.type });
-      await navigator.share({ files: [file], title: entry.title });
+      await navigator.share({ files: [file], ...(entry.title ? { title: entry.title } : {}) });
       this.#emit({ action: 'share', videoId: entry.id, variant: variant.key });
     } catch (error) {
       if ((error as DOMException)?.name !== 'AbortError') this.#fail('downloadFailed', error);
@@ -650,12 +635,13 @@ export class ThumbSnapElement extends LitElement {
         }
       }
       if (!files.length) return;
-      const name = ready.length === 1 ? `${this.#base(ready[0])}.zip` : `thumbsnap-${new Date().toISOString().slice(0, 10)}.zip`;
+      const only = ready.length === 1 ? ready[0] : undefined;
+      const name = only ? `${this.#base(only)}.zip` : `thumbsnap-${new Date().toISOString().slice(0, 10)}.zip`;
       this.#save(await createZip(files), name);
       if (fallback) this.#showToast('formatFallback', { format: fallback.toUpperCase() });
       this.#emit({
         action: 'download-zip',
-        videoId: ready.length === 1 ? ready[0].id : undefined,
+        videoId: only?.id,
         count: files.length,
         format: this._options.format,
       });

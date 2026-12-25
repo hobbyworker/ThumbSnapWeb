@@ -95,7 +95,7 @@ export function resolveLocale(tag: string | null | undefined): Locale | null {
   if (value === 'zh' || value.startsWith('zh-')) {
     return /-(?:hant|tw|hk|mo)(?:-|$)/.test(value) ? 'zh-hant' : 'zh-hans';
   }
-  const base = value.split('-')[0];
+  const base = value.split('-')[0]!;
   // Brazil has its own catalog; plain `pt` and every other region get Portugal's.
   if (base === 'pt') return /-br(?:-|$)/.test(value) ? 'pt-br' : 'pt';
   // Latin America and the US get es-419; plain `es`, Spain and every other region get es.
@@ -120,7 +120,7 @@ const RTL = new Set(['ar', 'fa', 'he', 'ur']);
 
 /** The writing direction of a locale, for the dir attribute of what the tool shows in it. */
 export function localeDir(locale: Locale): 'ltr' | 'rtl' {
-  return RTL.has(locale.split('-')[0]) ? 'rtl' : 'ltr';
+  return RTL.has(locale.split('-')[0]!) ? 'rtl' : 'ltr';
 }
 
 /** Replaces `{name}` placeholders. */
